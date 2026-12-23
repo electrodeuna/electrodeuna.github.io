@@ -60,7 +60,7 @@ section{padding:72px 0}
 <div class="stats"><div><b>79</b><span>PÁGINAS</span></div><div><b>15</b><span>PROYECTOS</span></div><div><b>3</b><span>NIVELES</span></div><div><b>15</b><span>SIMULACIONES</span></div></div>
 <div class="price"><s>USD 14,90</s><b>USD 9,90</b><em>ahorras USD 5 · hasta el domingo 27</em></div>
 <a class="btn buy" href="https://pay.hotmart.com/N108852596C?off=g9k8ym3v">Quiero el ebook →</a>
-<p class="note">En el pago ves el precio en tu moneda · Entrega inmediata · Garantía de 7 días</p>
+<p class="note">Desde Argentina pagas en pesos, también con Mercado Pago · Entrega inmediata · Garantía de 7 días</p>
 </div>
 <img class="cover" src="img/tapa.jpg" alt="Tapa del ebook Arduino desde Cero" width="760" height="1133">
 </div></header>
@@ -76,7 +76,7 @@ section{padding:72px 0}
 <section class="try"><div class="wrap">
 <div><h2>Pruébalo gratis antes de comprar</h2>
 <p>Abre el Proyecto 01 en el simulador Wokwi y mira el LED parpadear con el mismo código del libro. Sin instalar nada y sin tener la placa.</p></div>
-<a class="btn2" href="https://wokwi.com/projects/481491954875542529">Probar el Proyecto 01 →</a>
+<a class="btn2" href="https://wokwi.com/projects/481491954875542529" target="_blank" rel="noopener">Probar el Proyecto 01 →</a>
 </div></section>
 
 <style>
@@ -291,6 +291,12 @@ const F=[
 ["¿Puedo pagar en pesos desde Argentina?","Sí. El precio aparece en pesos y puedes pagar con tarjeta, Mercado Pago o PayPal."],
 ["¿Incluye videos o componentes?","No. Es un ebook en PDF. Los componentes se compran aparte; cada proyecto trae su lista de materiales y la simulación online para probarlo sin ellos."]];
 document.getElementById("faq").innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+</script>
+<script>
+{
+const src=new URLSearchParams(location.search).get("src");
+if(src&&/^[\w-]{1,40}$/.test(src))document.querySelectorAll("a.buy").forEach(a=>{const u=new URL(a.href);u.searchParams.set("src",src);a.href=u.toString()});
 }
 </script>
 </body>
