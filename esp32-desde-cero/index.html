@@ -59,7 +59,7 @@ section{padding:72px 0}
 <div class="chips"><span>76 páginas a color</span><span>15 proyectos</span><span>3 niveles</span><span>30 códigos QR</span></div>
 <div class="price"><s>USD 14,90</s><b>USD 9,90</b><em>pago único · precio de lanzamiento</em></div>
 <a class="btn buy" href="https://pay.hotmart.com/E109083304W">Quiero mi ebook →</a>
-<p class="note">En el pago ves el precio en tu moneda · Acceso inmediato por email · Garantía de 7 días</p>
+<p class="note">Desde Argentina pagas en pesos, también con Mercado Pago · Acceso inmediato por email · Garantía de 7 días</p>
 </div>
 <img class="cover" src="img/tapa.jpg" alt="Tapa del ebook ESP32 desde Cero" width="760" height="1133">
 </div></header>
@@ -221,6 +221,12 @@ const F=[
 ["¿Cómo lo recibo?","Hotmart te envía el acceso por email apenas se confirma el pago."],
 ["¿Y si no me sirve?","Tienes 7 días de garantía: pides el reembolso desde Hotmart y te devolvemos el dinero."]];
 document.getElementById("faq").innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+</script>
+<script>
+{
+const src=new URLSearchParams(location.search).get("src");
+if(src&&/^[\w-]{1,40}$/.test(src))document.querySelectorAll("a.buy").forEach(a=>{const u=new URL(a.href);u.searchParams.set("src",src);a.href=u.toString()});
 }
 </script>
 </body>
